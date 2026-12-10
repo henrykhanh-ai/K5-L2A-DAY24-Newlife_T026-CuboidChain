@@ -54,3 +54,4 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L4,s05f59,7388,Truck,D,A,2,E4,chinh,co,T,"[R-T026-05] hộp 5,30×2,63×2,42 m: cao > 2,1 m → Truck; K1 đổi Car→Truck"
 1,L4,s04f19,21800,Car,D,B,3,E3,chinh,co,T,[R-T026-06] chiều w lệch 18% (2.47 → 2.10 m); view: Top
 1,L4,s04f19,21800,Car,D,B,3,E8,nhe,co,T,[R-T026-01] occluded 0 → 1; view: camera
+1,L4,s05f59,21825,Truck,D,B,3,E3,chinh,co,T,"[R-T026-06] chiều w lệch so với cụm điểm (đo ~2,0 m): 2.63 → 2.40 m; view: Top"
