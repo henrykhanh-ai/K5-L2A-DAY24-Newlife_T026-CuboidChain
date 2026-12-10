@@ -6,4 +6,4 @@
 - Căn cứ: bước 1, có E5 nặng ở lượt quét (s01f21, thiếu 1 người cách ≤ 30 m, R-T026-02)
 - Việc cần làm: người phụ trách L2 thêm hộp Pedestrian ở s01f21, xuất bản mới, QC lại; người phụ trách L4 xem hộp Q053 (chiều cao)
 - Ca chờ phân xử: 0
-- Ký: D · A, B, C: chưa ký
+- Ký: D, B · A, C: chưa ký
