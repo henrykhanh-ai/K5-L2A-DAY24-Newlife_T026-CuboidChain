@@ -1,6 +1,6 @@
 # Báo cáo điểm yếu v0 · Nhóm Newlife_T026 · CHỜ NGHIỆM THU (19:55)
 
-Nguồn: audit_log_r1.csv (153 dòng, 30 lỗi tìm thấy sau lượt 3). Mức: nặng 22, chính 107, nhẹ 24. Nguồn: T 95, PL 55, K1 3.
+Nguồn: audit_log_r1.csv (153 dòng, 30 lỗi tìm thấy sau lượt 3). Mức: nặng 22, chính 107, nhẹ 24. Nguồn: T 90, PL 60, K1 3.
 
 ## Mức độ bao phủ
 Đủ nhật ký 8/8 lượt (L2 K1 là lượt 0 lỗi, có snapshot).
@@ -19,7 +19,7 @@ Nguồn: audit_log_r1.csv (153 dòng, 30 lỗi tìm thấy sau lượt 3). Mức
 | Dòng được xác nhận đúng (đối chiếu Gold) | PENDING_COACH |
 | Dòng ghi cho_phan_xu | 5 |
 | Dòng chờ xác nhận nội dung (21825) | 1 |
-| Dòng ghi nguồn khác dữ liệu r0/T (kiểm theo thuộc tính) | 22 |
+| Dòng ghi nguồn khác dữ liệu r0/T (kiểm theo thuộc tính) | 17 |
 | Dòng ghi lỗi nhưng chưa sửa (da_sua=khong) | 4 |
 
 ## Bảng 1 · Mã lỗi × tác giả (nguồn T)
@@ -27,7 +27,7 @@ Nguồn: audit_log_r1.csv (153 dòng, 30 lỗi tìm thấy sau lượt 3). Mức
 |---|---|---|---|---|---|---|---|---|---|
 | A | 1 | 3 | 1 | 0 | 8 | 5 | 1 | 1 | 20 |
 | B | 2 | 0 | 1 | 0 | 2 | 0 | 0 | 7 | 12 |
-| C | 2 | 5 | 2 | 1 | 13 | 25 | 1 | 7 | 56 |
+| C | 1 | 2 | 2 | 0 | 13 | 25 | 1 | 7 | 51 |
 | D | 0 | 0 | 2 | 2 | 0 | 1 | 0 | 1 | 6 |
 
 ## Bảng 2 · Lỗi bị bỏ lọt × người kiểm; "Gây thêm" là lỗi do chính K1 tạo ra
@@ -51,12 +51,12 @@ Nguồn: audit_log_r1.csv (153 dòng, 30 lỗi tìm thấy sau lượt 3). Mức
 |---|---|---|
 | A | 20/56 = 3.6 | E5: 8/20 |
 | B | 12/77 = 1.6 | E8: 7/12 |
-| C | 56/124 = 4.5 | E6: 25/56 |
+| C | 51/124 = 4.1 | E6: 25/51 |
 | D | 6/77 = 0.8 | E3: 2/6 |
 
 ## Kết luận có số
 1. E6, E5, E8 chiếm 119/153 dòng (78%): E6 71, E5 24, E8 24.
-2. Lượt 3 ghi 30 dòng: 27 lỗi K1 bỏ lọt (T 27, PL 0) và 3 lỗi do K1 gây ra.
+2. Lượt 3 ghi 30 dòng: 27 lỗi K1 bỏ lọt (T 22, PL 5) và 3 lỗi do K1 gây ra.
 3. L3 chiếm 97/153 dòng (63%). A báo đã soát 61 hộp K1 xóa; trong đó K2 ghi 1 hộp bị xóa nhầm có bằng chứng camera (7944); hộp 7945 bị K1 thay bằng hộp sai lớp (7606).
 
 ## Lỗi lặp lại cả nhóm → đề xuất đổi quy tắc đã gửi
@@ -88,11 +88,23 @@ Chưa có số liệu vòng 2, nên chưa kết luận guideline v1 có làm gi�
 - 21717 (L1): `occluded = 0` đúng; B đã bỏ dòng E8 nguồn T. K2 L1 được A nghiệm thu.
 
 ## Hạn chế
-- Kiểm nguồn theo thuộc tính: 22 dòng ghi nguồn khác với dữ liệu r0/T (xem hồ sơ phân xử); chưa đổi, nên bảng lỗi tác giả có thể thay đổi.
+- Kiểm nguồn theo thuộc tính: còn 17 dòng ghi nguồn khác với dữ liệu r0/T (xem hồ sơ phân xử); chưa đổi, nên bảng lỗi tác giả có thể thay đổi.
 - 153/153 dòng đối chiếu được với snapshot; đối chiếu snapshot chỉ chứng minh thay đổi có thật, không chứng minh đánh giá đúng.
 - Các ca chờ phân xử và chờ xác nhận vẫn tính trong tổng (xem hồ sơ phân xử).
 - Nhóm chuyền bằng snapshot CSV; ID đổi theo máy, truy nguồn theo frame và hình học.
 - Vòng 1 thực hiện theo guideline v0; số liệu không chấm lại theo v1.
+
+## Hạn chế của kiểm tra tự động (script_eval vòng 1, so với nhật ký người, không phải Gold)
+| Cách đo | Khớp / lỗi đo được (recall) | Khớp / tổng cờ (precision tối thiểu) |
+|---|---|---|
+| Script chuẩn, khớp box_id nguyên bản | 9/111 = 0.081 | 9/345 = 0.026 |
+| Có nối ID theo vị trí (≤ 1,0 m) | 12/129 = 0.093 | 12/345 = 0.035 |
+
+- E8 0/24 và E5 24 dòng ngoài mẫu: không có luật cho che khuất, và script không thấy vật thiếu.
+- E6 1/71: luật hộp ma chỉ xét số điểm. Theo script_report, A soát 60 hộp K1 xóa ở L3 trên camera: 43 là cây, bồn hoa, hàng rào, cột dù đều có từ 5 điểm trở lên.
+- E7 0/2 trên 134 cờ: LiDAR chỉ thấy mặt gần nên tâm cụm không phải tâm vật.
+- 41 cờ của L2 được đếm hai lần vì r1_L2_K1 trùng r1_L2_T.
+- Kết luận: số điểm và hình học chỉ để chọn chỗ cần xem; kết luận phải dựa trên camera và point cloud.
 
 ## Lưu ý
 Báo cáo này là phản hồi nghề nghiệp, không dùng để xếp hạng.

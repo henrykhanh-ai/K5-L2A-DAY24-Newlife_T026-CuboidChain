@@ -58,22 +58,17 @@
     {
       "tac_gia": "C",
       "ma_loi": "E1",
-      "so_loi": 2
+      "so_loi": 1
     },
     {
       "tac_gia": "C",
       "ma_loi": "E2",
-      "so_loi": 5
+      "so_loi": 2
     },
     {
       "tac_gia": "C",
       "ma_loi": "E3",
       "so_loi": 2
-    },
-    {
-      "tac_gia": "C",
-      "ma_loi": "E4",
-      "so_loi": 1
     },
     {
       "tac_gia": "C",
