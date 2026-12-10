@@ -1,0 +1,52 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L1,s01f29,21688,Car,A,B,2,E8,nhe,co,PL,"[R-T026-01] occluded 0 → 1; view: camera; nguồn PL: occluded 0 có từ r0_L1 (6287), T giữ nguyên"
+1,L1,s01f29,21684,Car,A,B,2,E2,chinh,co,T,[R-T026-04] đáy lệch 0.33 m so với bản trước; view: Side
+1,L1,s01f29,21689,Car,A,B,2,E3,chinh,co,PL,"[R-T026-06] chiều h lệch 16% (1.65 → 1.43 m); view: Side; nguồn PL: h 1,65 có từ r0_L1 (6288), T giữ nguyên"
+1,L1,s02f05,21697,Car,A,B,2,E8,nhe,co,PL,"[R-T026-01] occluded 0 → 1; view: camera; nguồn PL: occluded 0 có từ r0_L1 (6300), T giữ nguyên"
+1,L1,s02f05,21694,Car,A,B,2,E1,nang,co,PL,"[R-T026-03] yaw lệch 178° so với bản trước; view: Top + camera; nguồn PL: yaw 3,18 có từ r0_L1 (6297), T giữ nguyên"
+1,L1,s02f05,21702,Car,A,B,2,E8,nhe,co,PL,"[R-T026-01] occluded 0 → 1; view: camera; nguồn PL: occluded 0 có từ r0_L1 (6305), T giữ nguyên"
+1,L1,s02f43,21716,Car,A,B,2,E8,nhe,co,T,[R-T026-01] occluded 0 → 1; view: camera
+1,L1,s04f41,21728,Car,A,B,2,E8,nhe,co,PL,"[R-T026-01] occluded 0 → 1; view: camera; nguồn PL: occluded 0 có từ r0_L1 (6360), T giữ nguyên"
+1,L1,s04f41,21729,Car,A,B,2,E3,chinh,co,PL,[R-T026-06] chiều l lệch 16% (4.84 → 4.18 m); view: Top
+1,L1,s04f41,21724,Car,A,B,2,E3,chinh,co,PL,"[R-T026-06] chiều w lệch 19% (1.84 → 2.26 m); view: Top; nguồn PL: w 1,84, h 1,47 có từ r0_L1 (6356), T giữ nguyên"
+1,L1,s05f38,21732,Car,A,B,2,E2,chinh,co,T,[R-T026-04] đáy lệch 0.46 m so với bản trước; view: Side
+1,L1,s05f38,21732,Car,A,B,2,E8,nhe,co,PL,"[R-T026-01] occluded 0 → 1; view: camera; nguồn PL: occluded 0 có từ r0_L1 (6365), T giữ nguyên"
+1,L1,s05f38,21734,Car,A,B,2,E2,chinh,co,T,[R-T026-04] đáy lệch 0.32 m so với bản trước; view: Side
+1,L1,s05f38,21734,Car,A,B,2,E3,chinh,co,T,[R-T026-06] chiều h lệch 22% (1.10 → 1.40 m); view: Side
+1,L1,s05f38,21733,Car,A,B,2,E3,chinh,co,PL,"[R-T026-06] chiều w lệch 16% (1.79 → 2.13 m); view: Top; nguồn PL: w 1,79 có từ r0_L1 (6366), T giữ nguyên"
+1,L1,s02f05,6307,Car,A,B,2,E6,chinh,co,T,"[R-T026-02] hộp ma, không có vật thật, đã xóa; view: Top + camera; id theo file của A: 6307"
+1,L1,s02f05,6310,Car,A,B,2,E6,chinh,co,T,"[R-T026-02] hộp ma, không có vật thật, đã xóa; view: Top + camera; id theo file của A: 6310"
+1,L1,s02f05,6313,Car,A,B,2,E6,chinh,co,T,"[R-T026-02] hộp ma, không có vật thật, đã xóa; view: Top + camera; id theo file của A: 6313"
+1,L1,s02f05,6314,Pedestrian,A,B,2,E6,chinh,co,PL,"[R-T026-02] hộp ma, không có vật thật, đã xóa; view: Top + camera; id theo file của A: 6314"
+1,L1,s02f05,6315,Car,A,B,2,E6,chinh,co,PL,"[R-T026-02] hộp ma nằm sát gốc tọa độ (xe ego), không có vật thật, đã xóa; view: Top + camera; id theo file của A: 6315"
+1,L1,s02f05,6383,Pedestrian,A,B,2,E6,chinh,co,T,"[R-T026-02] hộp ma, không có vật thật, đã xóa; view: Top + camera; id theo file của A: 6383"
+1,L1,s02f05,6384,Car,A,B,2,E6,chinh,co,T,"[R-T026-02] hộp ma, không có vật thật, đã xóa; view: Top + camera; id theo file của A: 6384"
+1,L1,s02f43,6325,Car,A,B,2,E6,chinh,co,PL,"[R-T026-02] hộp ma nằm sát gốc tọa độ (xe ego), không có vật thật, đã xóa; view: Top + camera; id theo file của A: 6325"
+1,L1,s04f41,6363,Car,A,B,2,E6,chinh,co,PL,"[R-T026-02] hộp ma nằm sát gốc tọa độ (xe ego), không có vật thật, đã xóa; view: Top + camera; id theo file của A: 6363"
+1,L1,s05f38,6378,Car,A,B,2,E6,chinh,co,PL,"[R-T026-02] hộp ma nằm sát gốc tọa độ (xe ego), không có vật thật, đã xóa; view: Top + camera; id theo file của A: 6378"
+1,L1,s02f05,21745,Pedestrian,A,B,2,E5,nang,co,T,"[R-T026-02] thiếu vật cách 30 m, đã thêm hộp Pedestrian; view: Top + camera; cho_phan_xu (camera bị hàng rào cây che; LiDAR ~36 điểm) → ĐX S07"
+1,L1,s02f05,21746,Cyclist,A,B,2,E5,chinh,co,T,"[R-T026-02] thiếu vật cách 37 m, đã thêm hộp Cyclist; view: Top + camera; cho_phan_xu (camera bị hàng rào cây che; LiDAR ~28 điểm) → ĐX S07"
+1,L1,s02f43,21747,Pedestrian,A,B,2,E5,nang,co,T,"[R-T026-02] thiếu vật cách 10 m, đã thêm hộp Pedestrian; view: Top + camera"
+1,L1,s02f43,21748,Pedestrian,A,B,2,E5,nang,co,T,"[R-T026-02] thiếu vật cách 13 m, đã thêm hộp Pedestrian; view: Top + camera"
+1,L1,s02f45,21749,Pedestrian,A,B,2,E5,chinh,co,T,"[R-T026-02] thiếu vật cách 33 m, đã thêm hộp Pedestrian; view: Top + camera; cho_phan_xu (camera bị hàng rào cây che; LiDAR ~8 điểm) → ĐX S07"
+1,L1,s02f45,21750,Pedestrian,A,B,2,E5,chinh,co,T,"[R-T026-02] thiếu vật cách 31 m, đã thêm hộp Pedestrian; view: Top + camera; cho_phan_xu (camera bị hàng rào cây che; LiDAR ~4 điểm) → ĐX S07"
+1,L1,s04f41,21751,Cyclist,A,B,2,E5,nang,co,T,"[R-T026-02] thiếu vật cách 16 m, đã thêm hộp Cyclist; view: Top + camera"
+1,L1,s05f38,21752,Truck,A,B,2,E5,chinh,co,T,"[R-T026-02] thiếu vật cách 39 m, đã thêm hộp Truck; view: Top + camera"
+1,L1,s02f43,21717,Car,A,C,3,E1,nang,co,T,"[R-T026-03] hướng sai: yaw 268° → 85° (lệch 177°), đã chỉnh; vẽ lại thành ID 8078; không ghi view; nguồn theo A xác nhận, chưa đối chiếu được r0/T"
+1,L1,s02f43,21717,Car,A,C,3,E7,chinh,co,T,"[R-T026-06] tâm lệch 0.91 m: x,y (1.48, 41.13) → (2.39, 41.11), đã chỉnh; không ghi view; nguồn theo A xác nhận, chưa đối chiếu được r0/T"
+1,L1,s02f43,21717,Car,A,C,3,E8,nhe,co,K1,"[R-T026-01] bản T occluded=0, K1 đổi thành 1, K2 trả về 0; nhật ký K1 ghi 0 → 1; không ghi view"
+1,L3,s01f14,7827,Car,C,A,3,E3,chinh,co,T,"[R-T026-06] chiều w lệch 18% so với cụm điểm (2,07 → 1,75 m); view: Top; nguồn T chưa đối chiếu r0_L3, r1_L3_T"
+1,L3,s02f06,7862,Pedestrian,C,A,3,E2,chinh,co,T,"[R-T026-04] đáy chìm 0,46 m dưới mặt đường; K2 nâng đáy −1,56 → −1,10 m; view: Side; nguồn T chưa đối chiếu r0_L3, r1_L3_T"
+1,L3,s02f06,7862,Pedestrian,C,A,3,E3,chinh,co,T,"[R-T026-06] chiều h lệch 28% (2,05 → 1,60 m), cụm điểm cao ~1,5 m (9 điểm); view: Side; nguồn T chưa đối chiếu r0_L3, r1_L3_T"
+1,L3,s02f13,7877,Car,C,A,3,E2,chinh,co,T,"[R-T026-04] đáy cao hơn mặt đường 0,74 m; K2 hạ z 0,40 → −0,35; view: Side; nguồn T chưa đối chiếu r0_L3, r1_L3_T"
+1,L3,s02f53,7906,Car,C,A,3,E2,chinh,co,T,"[R-T026-04] đáy lệch 0,35 m so với mặt đường; K2 hạ z −0,89 → −1,24; view: Side; nguồn T chưa đối chiếu r0_L3, r1_L3_T"
+1,L3,s02f53,7909,Car,C,A,3,E2,chinh,co,T,"[R-T026-04] đáy lệch 0,35 m so với mặt đường; K2 hạ z −1,00 → −1,36; view: Side; nguồn T chưa đối chiếu r0_L3, r1_L3_T"
+1,L3,s02f53,7911,Car,C,A,3,E1,nang,co,T,"[R-T026-03] yaw lệch 180° (89° → 269°), cùng làn và hướng với 7889 ở s02f50; view: Top + camera; nguồn T chưa đối chiếu r0_L3, r1_L3_T"
+1,L3,s04f29,7936,Car,C,A,3,E2,chinh,co,T,"[R-T026-04] đáy cao hơn mặt đường 0,51 m; K2 hạ z −0,48 → −0,99; view: Side; nguồn T chưa đối chiếu r0_L3, r1_L3_T"
+1,L4,s01f15,7309,Car,D,A,2,E2,chinh,co,PL,"[R-T026-04] đáy hộp −0,56 m cao hơn mặt đường (−1,58 m) ~1,0 m ở Side; K1 hạ z 0,22→−0,78"
+1,L4,s04f19,7343,Car,D,A,2,E2,chinh,co,PL,"[R-T026-04] đáy hộp −0,67 m, xe lân cận đáy ~−1,6 m → bay ~0,9 m ở Side; K1 hạ z 0,04→−1,06; yaw giữ vì khớp trục cụm điểm (lệch 6°)"
+1,L4,s04f19,7384,Truck,D,A,2,E4,chinh,co,T,"[R-T026-05] hộp 6,49×2,62×2,65 m: dài > 5,3 m và cao > 2,1 m → Truck; K1 đổi Car→Truck"
+1,L4,s05f07,7386,Cyclist,D,A,2,E6,chinh,co,T,"[R-T026-02] hộp chép trùng l/w/h/yaw với 7367 (1,84×0,76×1,75 m), cách 3,6 m; K1 xem camera xác định chỉ 1 xe → xoá"
+1,L4,s05f59,7388,Truck,D,A,2,E4,chinh,co,T,"[R-T026-05] hộp 5,30×2,63×2,42 m: cao > 2,1 m → Truck; K1 đổi Car→Truck"
+1,L4,s04f19,21800,Car,D,B,3,E3,chinh,co,T,[R-T026-06] chiều w lệch 18% (2.47 → 2.10 m); view: Top
+1,L4,s04f19,21800,Car,D,B,3,E8,nhe,co,T,[R-T026-01] occluded 0 → 1; view: camera
