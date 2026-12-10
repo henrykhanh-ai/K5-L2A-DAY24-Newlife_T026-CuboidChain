@@ -3,6 +3,7 @@
     "r1_L1_T.csv",
     "r1_L1_K1.csv",
     "r1_L2_T.csv",
+    "r1_L2_K1.csv",
     "r1_L3_T.csv",
     "r1_L3_K1.csv",
     "r1_L4_T.csv",
@@ -155,59 +156,59 @@
       "E3"
     ]
   ],
-  "audit_so_duoc": 46,
+  "audit_so_duoc": 129,
   "audit_ngoai_mau": {
-    "E5": 10
+    "E5": 24
   },
-  "co": 304,
+  "co": 345,
   "khop": 12,
-  "recall": 0.261,
-  "precision_toi_thieu": 0.039,
+  "recall": 0.093,
+  "precision_toi_thieu": 0.035,
   "theo_ma_loi": {
     "E1": {
-      "audit": 3,
-      "co": 71,
+      "audit": 7,
+      "co": 82,
       "khop": 0,
       "recall": 0.0,
       "precision_toi_thieu": 0.0
     },
     "E2": {
       "audit": 10,
-      "co": 84,
+      "co": 94,
       "khop": 7,
       "recall": 0.7,
-      "precision_toi_thieu": 0.083
+      "precision_toi_thieu": 0.074
     },
     "E3": {
-      "audit": 9,
-      "co": 17,
+      "audit": 11,
+      "co": 21,
       "khop": 2,
-      "recall": 0.222,
-      "precision_toi_thieu": 0.118
+      "recall": 0.182,
+      "precision_toi_thieu": 0.095
     },
     "E4": {
       "audit": 4,
-      "co": 12,
+      "co": 13,
       "khop": 2,
       "recall": 0.5,
-      "precision_toi_thieu": 0.167
+      "precision_toi_thieu": 0.154
     },
     "E6": {
-      "audit": 11,
+      "audit": 71,
       "co": 1,
       "khop": 1,
-      "recall": 0.091,
+      "recall": 0.014,
       "precision_toi_thieu": 1.0
     },
     "E7": {
-      "audit": 1,
-      "co": 119,
+      "audit": 2,
+      "co": 134,
       "khop": 0,
       "recall": 0.0,
       "precision_toi_thieu": 0.0
     },
     "E8": {
-      "audit": 8,
+      "audit": 24,
       "co": 0,
       "khop": 0,
       "recall": 0.0,
@@ -216,27 +217,27 @@
   },
   "theo_luat": {
     "R_DAY": {
-      "co": 84,
+      "co": 94,
       "khop": 7,
-      "precision_toi_thieu": 0.083
+      "precision_toi_thieu": 0.074
     },
     "R_HUONG_TRUC_DIEM": {
-      "co": 27,
+      "co": 31,
       "khop": 0,
       "precision_toi_thieu": 0.0
     },
     "R_LECH_TAM": {
-      "co": 119,
+      "co": 134,
       "khop": 0,
       "precision_toi_thieu": 0.0
     },
     "R_LOP_THEO_KICH_THUOC": {
-      "co": 12,
+      "co": 13,
       "khop": 2,
-      "precision_toi_thieu": 0.167
+      "precision_toi_thieu": 0.154
     },
     "R_NGUOC_DAU_NHOM": {
-      "co": 46,
+      "co": 54,
       "khop": 0,
       "precision_toi_thieu": 0.0
     },
@@ -246,9 +247,9 @@
       "precision_toi_thieu": 1.0
     },
     "R_SIZE": {
-      "co": 17,
+      "co": 21,
       "khop": 2,
-      "precision_toi_thieu": 0.118
+      "precision_toi_thieu": 0.095
     }
   }
 }
