@@ -145,8 +145,8 @@ Khi đếm theo ca sau đối chiếu K1–K2 ở L3, 41 dòng tương ứng 38 
 
 ## Phần chưa hoàn thành
 - D phụ trách `qc5.csv`, `qc5-frames.csv` và `decision.md` hoặc `qc5.pdf`. Nhóm chuẩn bị `present.pdf`.
-- Gold đang chờ Coach. Đã đối chiếu chỉ số Audit của B; chưa đủ hồ sơ để chấm điểm cải thiện của cả nhóm.
-- A và D chưa gửi điểm yếu, hành động và chỉ số cá nhân. C cần chốt một chỉ số để chấm và bổ sung phép đo vòng 2 trên cùng cơ sở. B chưa gửi mô tả thao tác cá nhân ở vòng 2 và mốc chốt mục tiêu.
+- Gold đang chờ Coach. Đã đối chiếu chỉ số Audit của A và B; chưa đủ hồ sơ để chấm điểm cải thiện của cả nhóm.
+- D chưa có chỉ số cá nhân, mục tiêu và số đo hai vòng trong hồ sơ đã xem. C có mục tiêu trong bản nháp trước khi làm vòng 2, còn cần xác nhận chỉ số chính thức và cơ sở so sánh. B chưa gửi mô tả thao tác cá nhân ở vòng 2 và mốc chốt mục tiêu.
 
 ## Vấn đề chưa phân xử
 - 21717 / 8107: vòng 2 đưa hộp về gần đúng giá trị bản T vòng 1, nên E1 và E7 ghi ở vòng 1 (nguồn T) có thể sai; giá trị sai do chính K2 vòng 1 (C) tạo ra. Chờ B kiểm độc lập; audit_log_r1.csv chưa sửa.
@@ -158,14 +158,20 @@ Khi đếm theo ca sau đối chiếu K1–K2 ở L3, 41 dòng tương ứng 38 
 ## Mỗi người một điểm yếu, một hành động
 | Thành viên | Điểm yếu (có số) | Hành động đo được ở vòng 2 | Chỉ số kiểm tra | Kết quả vòng 2 |
 |---|---|---|---|---|
-| A | chờ A tự chọn | | | PENDING_ROUND_2 |
+| A (Khánh) | Bỏ sót vật và hộp ma khi làm tác giả: L1 vòng 1 có 13 dòng E5 + E6 nguồn T (8 E5, 5 E6, trong đó 4 E5 ghi cho_phan_xu) trên 56 hộp bản tác giả r1_L1_T, tức 2,32 dòng trên 10 hộp. | Chỉ tiêu giảm xuống 1,00 dòng trên 10 hộp. Thao tác: quét đủ 360° mỗi frame; cụm từ 5 điểm trở lên phải đối chiếu camera trước khi thêm hoặc xóa hộp; cụm chưa nhận ra vật thì ghi cho_phan_xu thay vì bỏ qua. | Số dòng E5 + E6 nguồn T, tác giả A trong Audit cùng vòng (gồm cả dòng cho_phan_xu), chia số hộp snapshot bản T cùng vòng, nhân 10. | Vòng 2: 5 / 54 × 10 = 0,93 (1 E5 đã sửa; 3 E5 cho_phan_xu; 1 E6 ở 8102 K1 ghi nguồn T, K2 đã xóa và ghi lại nguồn PL). Mục tiêu chốt sau vòng 2, không đặt trước, nên đây là phép tính hồi cứu để tham khảo: (0,93 − 2,32) / (1,00 − 2,32) ≈ 1,06, chưa phải tỷ lệ được công nhận theo RUBRIC. |
 | B (An) | L2 vòng 1 có 7 lỗi E8 nguồn T trên 77 hộp bản tác giả, tương đương 0,91 lỗi trên 10 hộp. | Chỉ tiêu giảm xuống 0,50 lỗi trên 10 hộp; chờ An bổ sung thao tác cá nhân. | Số lỗi che khuất E8 nguồn T trong Audit L2 trên 10 hộp snapshot bản T của cùng vòng. | Vòng 2: 0/79 × 10 = 0. Tỷ lệ thô 2,22; áp giới hạn rubric được 1,00 (100%). Chờ xác nhận mốc chốt mục tiêu trước vòng 2. |
 | C | Kiểm soát phiên bản và độ khớp nhật ký với snapshot (vai Audit): 1 lần bản K1 L4 bàn giao nhầm trước khi sửa (0/5 sửa đổi có trong file), 1 hộp (21717) có hai dòng E8 mâu thuẫn phải phân xử; đã nhận 8/8 lượt; 2 dòng đổi ID (7915, 7605) đã loại theo A. | Trước mỗi lượt kiểm xác nhận SHA256 của bản đầu vào; ghi 100% snapshot bàn giao vào manifest; đối chiếu nhật ký với snapshot trước và sau ngay khi nhận. | Lượt kiểm có nhật ký đã xác minh: dòng nhật ký khớp snapshot 153/155 → 100%; snapshot có SHA256 trong manifest: 9/10 → 100% (hiện 12/12); 0 dòng trùng; 0 mâu thuẫn phiên bản còn mở khi chốt. | 8/8 lượt có hồ sơ, 41 dòng nhật ký. Khánh đã xác nhận sáu chênh lệch truy vết L4 K1 do làm tròn khi xuất. |
 | D | chờ D tự chọn | | | PENDING_ROUND_2 |
 
+Số dòng E3 nguồn T trong phần L1 (tác giả A) tăng 1 → 6 giữa hai vòng; chưa quy toàn bộ cho A vì ít nhất 8121 là bản tác giả vòng 2 đảo lại sửa đổi của K1 vòng 1. Cần theo dõi tiếp.
+
+Chỉ số của A đếm dòng nhật ký theo nguồn ghi tại từng lượt. K1 và K2 ghi cùng một ca 8102 với hai cách quy nguồn T và PL. Dòng nguồn T được giữ trong phép đếm 5/54 theo định nghĩa chỉ số; nguồn T của ca 8102 vẫn chưa được xác nhận cuối cùng.
+
 Chỉ số của B dùng 77 hộp trong `r1_L2_T.csv` và 79 hộp trong `r2_L2_T.csv`. Cả hai snapshot có sáu frame theo lịch; bảy ID E8 vòng 1 đều khớp frame và ID bản T. Lịch L2 đổi vai kiểm từ C/D ở vòng 1 sang D/C ở vòng 2. Quy tắc E8 vòng 2 áp dụng guideline v1, gồm quy tắc giữ giá trị tác giả ở khoảng che 15–20%. Vì vậy số 0 là số dòng E8 trong Audit vòng 2.
 
 Theo [RUBRIC](../RUBRIC.md#cách-tính-7-điểm-cải-thiện), tỷ lệ thô của B là `(0 − 70/77) / (0,50 − 70/77) = 20/9 ≈ 2,22`, sau đó giới hạn trong khoảng 0–1.
+
+Bản nháp bàn giao trước khi C bắt đầu vòng 2 ghi mục tiêu số lượt kiểm có nhật ký đã xác minh từ 5/8 lên 8/8 và độ phủ SHA256 trong manifest từ 9/10 lên 100%. Mốc 5/8 mô tả tiến độ thu hồ sơ khi vòng 1 còn đang tổng hợp; kết quả vòng 1 chốt là 8/8. Kế hoạch vòng 2 của C có bước kiểm SHA256 nhưng chưa xác nhận một chỉ số chính thức để chấm. Chưa tính tỷ lệ đạt cho C.
 
 ## Hạn chế của quy trình
 - Kiểm nguồn theo thuộc tính: còn 17 dòng ghi nguồn khác với dữ liệu r0/T (xem hồ sơ phân xử); chưa đổi, nên bảng lỗi tác giả có thể thay đổi.
