@@ -1,0 +1,186 @@
+{
+  "loi_tac_gia": [
+    {
+      "tac_gia": "A",
+      "ma_loi": "E1",
+      "so_loi": 1
+    },
+    {
+      "tac_gia": "A",
+      "ma_loi": "E2",
+      "so_loi": 3
+    },
+    {
+      "tac_gia": "A",
+      "ma_loi": "E3",
+      "so_loi": 1
+    },
+    {
+      "tac_gia": "A",
+      "ma_loi": "E5",
+      "so_loi": 8
+    },
+    {
+      "tac_gia": "A",
+      "ma_loi": "E6",
+      "so_loi": 5
+    },
+    {
+      "tac_gia": "A",
+      "ma_loi": "E7",
+      "so_loi": 1
+    },
+    {
+      "tac_gia": "A",
+      "ma_loi": "E8",
+      "so_loi": 1
+    },
+    {
+      "tac_gia": "B",
+      "ma_loi": "E1",
+      "so_loi": 2
+    },
+    {
+      "tac_gia": "B",
+      "ma_loi": "E3",
+      "so_loi": 1
+    },
+    {
+      "tac_gia": "B",
+      "ma_loi": "E5",
+      "so_loi": 2
+    },
+    {
+      "tac_gia": "B",
+      "ma_loi": "E8",
+      "so_loi": 7
+    },
+    {
+      "tac_gia": "C",
+      "ma_loi": "E1",
+      "so_loi": 2
+    },
+    {
+      "tac_gia": "C",
+      "ma_loi": "E2",
+      "so_loi": 5
+    },
+    {
+      "tac_gia": "C",
+      "ma_loi": "E3",
+      "so_loi": 2
+    },
+    {
+      "tac_gia": "C",
+      "ma_loi": "E4",
+      "so_loi": 1
+    },
+    {
+      "tac_gia": "C",
+      "ma_loi": "E5",
+      "so_loi": 13
+    },
+    {
+      "tac_gia": "C",
+      "ma_loi": "E6",
+      "so_loi": 25
+    },
+    {
+      "tac_gia": "C",
+      "ma_loi": "E7",
+      "so_loi": 1
+    },
+    {
+      "tac_gia": "C",
+      "ma_loi": "E8",
+      "so_loi": 7
+    },
+    {
+      "tac_gia": "D",
+      "ma_loi": "E3",
+      "so_loi": 2
+    },
+    {
+      "tac_gia": "D",
+      "ma_loi": "E4",
+      "so_loi": 2
+    },
+    {
+      "tac_gia": "D",
+      "ma_loi": "E6",
+      "so_loi": 1
+    },
+    {
+      "tac_gia": "D",
+      "ma_loi": "E8",
+      "so_loi": 1
+    }
+  ],
+  "loi_con_ton_sau_k1": [
+    {
+      "k1": "A",
+      "ma_loi": "E3",
+      "so_loi": 2
+    },
+    {
+      "k1": "A",
+      "ma_loi": "E8",
+      "so_loi": 1
+    },
+    {
+      "k1": "B",
+      "ma_loi": "E1",
+      "so_loi": 1
+    },
+    {
+      "k1": "B",
+      "ma_loi": "E7",
+      "so_loi": 1
+    },
+    {
+      "k1": "C",
+      "ma_loi": "E1",
+      "so_loi": 2
+    },
+    {
+      "k1": "C",
+      "ma_loi": "E3",
+      "so_loi": 1
+    },
+    {
+      "k1": "C",
+      "ma_loi": "E5",
+      "so_loi": 2
+    },
+    {
+      "k1": "C",
+      "ma_loi": "E8",
+      "so_loi": 7
+    },
+    {
+      "k1": "D",
+      "ma_loi": "E1",
+      "so_loi": 1
+    },
+    {
+      "k1": "D",
+      "ma_loi": "E2",
+      "so_loi": 5
+    },
+    {
+      "k1": "D",
+      "ma_loi": "E3",
+      "so_loi": 2
+    },
+    {
+      "k1": "D",
+      "ma_loi": "E4",
+      "so_loi": 1
+    },
+    {
+      "k1": "D",
+      "ma_loi": "E5",
+      "so_loi": 1
+    }
+  ]
+}
