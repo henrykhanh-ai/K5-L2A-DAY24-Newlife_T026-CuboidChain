@@ -6,4 +6,5 @@
 - Căn cứ: bước 1, có E5 nặng ở lượt quét (s01f21, thiếu 1 người cách ≤ 30 m, R-T026-02)
 - Việc cần làm: người phụ trách L2 thêm hộp Pedestrian ở s01f21, xuất bản mới, QC lại; người phụ trách L4 xem hộp Q053 (chiều cao)
 - Ca chờ phân xử: 0
-- Ký: D, B · A, C: chưa ký
+- Xác nhận của C: Đã nhận kết quả REWORK. Chưa bổ sung hộp Pedestrian tại L2/s01f21 (F001), đang chờ Quân xác nhận vị trí cụm LiDAR.
+- Ký: D, B, C · A: chưa ký
