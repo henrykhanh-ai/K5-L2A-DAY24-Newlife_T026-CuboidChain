@@ -8,7 +8,7 @@ Nguồn số liệu: `ket-qua/script_eval_r1.json`, cờ chi tiết `ket-qua/fla
 .\.venv\Scripts\python.exe ket-qua/script_eval_mot_phan.py . "<DATA_VF>"
 ```
 
-Không dùng thẳng `scripts/script_eval.py`: script đó chỉ khớp `box_id` nguyên bản nên bỏ 15 dòng audit lượt 2 của L1 (id máy K1) ra ngoài mẫu. Trên cùng 5 snapshot, kết quả sẽ đổi từ 11/41 thành 9/26 (mất 2 cờ khớp là 6283/E2 và 6367/E3) dù `checks.py` không đổi.
+Không dùng thẳng `scripts/script_eval.py`: script đó chỉ khớp `box_id` nguyên bản nên bỏ 15 dòng audit lượt 2 của L1 (id máy K1) ra ngoài mẫu. Trên cùng 5 snapshot, kết quả sẽ đổi từ 11/43 thành 9/28 (mất 2 cờ khớp là 6283/E2 và 6367/E3) dù `checks.py` không đổi.
 
 Snapshot đã chạy (`snapshot_da_chay`): `r1_L1_T.csv`, `r1_L1_K1.csv`, `r1_L3_K1.csv`, `r1_L4_T.csv`, `r1_L4_K1.csv`. Chưa có: cả L2 (`r1_L2_T`, `r1_L2_K1`) và `r1_L3_T`. Nhật ký vòng 1 chưa có dòng nào của L2 và lượt 2 của L3, nên phần thiếu không làm mất dòng audit nào (`dong_audit_thieu_snapshot` = 0). Không đo trên `r1_*_K2.csv` vì lỗi trong nhật ký đã được sửa ở đó.
 
@@ -20,10 +20,10 @@ checks.py: 8 luật (3 luật mẫu R_DAY, R_SIZE, R_PTS + 5 luật nhóm R_TRUN
 
 | Chỉ số | Tử số | Mẫu số | Giá trị |
 |---|---|---|---|
-| Recall (cờ khớp / lỗi audit đo được) | `khop` = 11 | `audit_so_duoc` = 41 | 0,268 |
+| Recall (cờ khớp / lỗi audit đo được) | `khop` = 11 | `audit_so_duoc` = 43 | 0,256 |
 | Precision tối thiểu (cờ khớp / tổng cờ) | `khop` = 11 | `co` = 175 | 0,063 |
 
-Lỗi audit ngoài mẫu (`audit_ngoai_mau`): E5: 8 (không có box_id trước lượt), E3: 1 và E8: 1 (hộp 21800 lượt 3 của L4, id máy K2; chưa có `r1_L4_K2.csv` để nối id). Các dòng này không vào mẫu số recall.
+Lỗi audit ngoài mẫu (`audit_ngoai_mau`): E5: 10 (không có hộp trong snapshot trước lượt), E3: 1 và E8: 1 (hộp 21800 lượt 3 của L4, id máy K2; chưa có `r1_L4_K2.csv` để nối id). Các dòng này không vào mẫu số recall.
 
 ## 2. Theo mã lỗi (`theo_ma_loi`)
 
@@ -32,8 +32,8 @@ Lỗi audit ngoài mẫu (`audit_ngoai_mau`): E5: 8 (không có box_id trước 
 | E1 | 3 | 42 | 0 | 0/3 = 0 | 0/42 = 0 | Không bắt được ca ngược đầu nào (mục 7) |
 | E2 | 10 | 36 | 7 | 7/10 = 0,70 | 7/36 = 0,194 | Luật mạnh nhất về recall |
 | E3 | 7 | 13 | 1 | 1/7 = 0,143 | 1/13 = 0,077 | Lỗi E3 trong audit lệch 16–28%, sát ngưỡng nới ±15% |
-| E4 | 2 | 11 | 2 | 2/2 = 1,0 | 2/11 = 0,182 | |
-| E5 | 0 trong mẫu | 0 | 0 | null | null | Script không gán hộp mới nên không bắt E5; 8 dòng E5 nằm ngoài mẫu |
+| E4 | 4 | 11 | 2 | 2/4 = 0,50 | 2/11 = 0,182 | Bỏ lọt 2 ca Pedestrian ↔ Cyclist (7606, 7881 ở L3): luật chỉ xét Car/Truck/Bus |
+| E5 | 0 trong mẫu | 0 | 0 | null | null | Script không gán hộp mới nên không bắt E5; 10 dòng E5 nằm ngoài mẫu |
 | E6 | 11 | 1 | 1 | 1/11 = 0,091 | 1/1 = 1,0 | |
 | E7 | 1 | 72 | 0 | 0/1 = 0 | 0/72 = 0 | Luật nhiễu nhất (mục 4) |
 | E8 | 7 | 0 | 0 | 0/7 = 0 | null | Không có luật cho E8 (occluded cần camera) |

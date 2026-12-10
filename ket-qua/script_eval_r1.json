@@ -129,15 +129,15 @@
       "E3"
     ]
   ],
-  "audit_so_duoc": 41,
+  "audit_so_duoc": 43,
   "audit_ngoai_mau": {
-    "E5": 8,
+    "E5": 10,
     "E3": 1,
     "E8": 1
   },
   "co": 175,
   "khop": 11,
-  "recall": 0.268,
+  "recall": 0.256,
   "precision_toi_thieu": 0.063,
   "theo_ma_loi": {
     "E1": {
@@ -162,10 +162,10 @@
       "precision_toi_thieu": 0.077
     },
     "E4": {
-      "audit": 2,
+      "audit": 4,
       "co": 11,
       "khop": 2,
-      "recall": 1.0,
+      "recall": 0.5,
       "precision_toi_thieu": 0.182
     },
     "E6": {
