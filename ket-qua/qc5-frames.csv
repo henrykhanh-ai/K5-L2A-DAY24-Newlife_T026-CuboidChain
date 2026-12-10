@@ -1,0 +1,5 @@
+lat,frame,finding_id,trang_thai,class,dist_m,ma_loi,muc,rule_id,bang_chung,nguoi_kiem,nguoi_phan_xu,ghi_chu
+L1,s02f43,,khong_thieu,,,,,,,D,,frame thưa nhất của L1 (6 hộp)
+L2,s01f21,F001,co_loi,Pedestrian,<=30,E5,nang,R-T026-02,"người không có hộp, cách ≤ 30 m (ước lượng trên CVAT)",D,,frame thưa nhất của L2 (10 hộp)
+L3,s02f50,,khong_thieu,,,,,,,D,,frame thưa nhất của L3 (5 hộp)
+L4,s03f30,,khong_thieu,,,,,,,D,,frame thưa nhất của L4 (3 hộp)
