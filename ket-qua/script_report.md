@@ -91,3 +91,57 @@ Precision so với nhật ký người. Người cũng bỏ sót lỗi, nên c�
   2. R_NGUOC_DAU_NHOM chỉ lấy xe cùng làn (lệch ngang theo trục yaw ≤ 2 m) thay vì mọi xe trong bán kính 15 m.
   3. R_PTS cờ hộp có tâm trong 2 m quanh gốc tọa độ để người kiểm xác nhận xe ego, theo ĐX-02 đã duyệt (không xóa tự động; 4 dòng E6 nguồn PL ở L1).
   4. Thêm luật cờ hộp mà cụm điểm bên trong không giống lớp (ví dụ hộp Car có cụm điểm thấp, dẹt), để người kiểm mở camera; ở L3, 43/60 hộp K1 xóa được K2 xác nhận trên camera là cây, bồn hoa, hàng rào, cột. Cần đo trên 43 hộp này và trên hộp xe thật trước khi chốt ngưỡng.
+
+## 8. Vòng 2: luật mới, cổng QC và đo lại
+
+Nguồn: `ket-qua/script_eval_r2.json`, `ket-qua/flags_eval_r2.csv` (chạy `ket-qua/script_eval_mot_phan.py . "<DATA_VF>" 2`, cùng logic nối id theo vị trí như vòng 1; 19 dòng được nối, khoảng cách ≤ 1,0 m). Nhật ký `ket-qua/audit_log_r2.csv`, 41 dòng, 8/8 lượt. Lịch `ket-qua/schedule_r2.csv`.
+
+### 8.1 Luật mới R_XE_EGO (ĐX-02)
+
+`checks.py` thêm `rule_xe_ego`: hộp Car/Truck/Bus có tâm cách gốc tọa độ ≤ `EGO_BAN_KINH` = 2,0 m thì cờ E6 để người kiểm xác nhận trên Top rồi xóa (hằng số ghi mã ĐX-02, guideline v1 [R-T026-02]). Đề xuất 3 ở mục 7 được làm thành luật riêng thay vì sửa R_PTS, để R_PTS mẫu giữ nguyên. Ca tự tạo (`tests/test_checks_nhom.py`, lớp `XeEgo`, 3 ca): hộp Car 0,9 m có cụm điểm đặc phải cờ; xe làn bên cách 3 m và người đứng cách 1,5 m không cờ. Toàn bộ test: `45 passed`.
+
+| Đo trên | Cờ R_XE_EGO | Khớp audit | Ghi chú |
+|---|---|---|---|
+| Vòng 1, chạy lại `scripts/script_eval.py --round 1` với checks.py mới | 5 | 5 | Precision 5/5 = 1,00. Recall E6 tăng từ 1/71 lên 6/71 (script chuẩn, chỉ khớp id). Số ở mục 1–7 giữ nguyên là số đo bằng checks.py vòng 1 |
+| Vòng 2, 8 snapshot T/K1 | 0 | 0 | Không còn hộp nào sát gốc: ĐX-02 đã áp dụng khi gán vòng 2 |
+
+### 8.2 Cổng QC trước khi chuyền (checks.py trên bản vừa lưu)
+
+| Snapshot chuyền đi | Số hộp | Cờ | Hộp bị cờ | R_DAY | R_SIZE | R_LOP | E1 (2 luật) | R_LECH_TAM |
+|---|---|---|---|---|---|---|---|---|
+| r2_L1_T | 54 | 17 | 15 | 2 | 1 | 0 | 6 | 8 |
+| r2_L1_K1 | 55 | 18 | 16 | 3 | 1 | 0 | 6 | 8 |
+| r2_L2_T | 79 | 41 | 35 | 8 | 3 | 1 | 12 | 17 |
+| r2_L2_K1 | 79 | 41 | 35 | 8 | 3 | 1 | 12 | 17 |
+| r2_L3_T | 76 | 32 | 25 | 4 | 0 | 0 | 11 | 17 |
+| r2_L3_K1 | 76 | 32 | 26 | 3 | 1 | 0 | 11 | 17 |
+| r2_L4_T | 77 | 35 | 32 | 6 | 1 | 1 | 11 | 16 |
+| r2_L4_K1 | 77 | 33 | 31 | 5 | 1 | 1 | 11 | 15 |
+
+Mật độ cờ trên bản trước lượt: vòng 1 345 cờ / 617 hộp = 5,6 cờ trên 10 hộp; vòng 2 245 / 573 = 4,3 cờ trên 10 hộp. Cờ đã xử lý và lý do giữ lại ghi ở `member_report_v1.md`, mục "Cổng QC vòng 2": hai lô tác giả L3 và K2 L2 có 73 cờ, 55 PASS kèm căn cứ, 1 lỗi xác nhận (8288 Car → Truck), 17 còn PENDING_REVIEW. Sáu lô còn lại chưa có bảng xử lý cờ.
+
+### 8.3 Đo lại so với nhật ký vòng 2
+
+| Chỉ số | Tử số | Mẫu số | Giá trị |
+|---|---|---|---|
+| Recall | `khop` = 7 | `audit_so_duoc` = 34 | 0,206 |
+| Precision tối thiểu | `khop` = 7 | `co` = 245 | 0,029 |
+
+Ngoài mẫu 7 dòng: E5 5 (không có hộp trước lượt), E3 1, E7 1 (không tìm được hộp trong vòng 1,0 m). Script chuẩn `scripts/script_eval.py --round 2 --schedule ket-qua/schedule_r2.csv` chỉ khớp id nguyên bản: 7/15 = 0,467, 7/245 = 0,029.
+
+| Mã | Lỗi audit | Cờ | Khớp | Recall | Precision tối thiểu |
+|---|---|---|---|---|---|
+| E1 | 2 | 76 | 0 | 0/2 | 0/76 |
+| E2 | 8 | 39 | 6 | 6/8 = 0,750 | 6/39 = 0,154 |
+| E3 | 7 | 11 | 1 | 1/7 = 0,143 | 1/11 = 0,091 |
+| E4 | 2 | 4 | 0 | 0/2 | 0/4 |
+| E6 | 5 | 0 | 0 | 0/5 | null (0 cờ) |
+| E7 | 3 | 115 | 0 | 0/3 | 0/115 |
+| E8 | 7 | 0 | 0 | 0/7 | null (chưa có luật) |
+
+### 8.4 Kết luận vòng 2 (mỗi câu có số)
+
+- R_DAY vẫn là luật tốt nhất: recall E2 6/8 ở vòng 2 (7/10 ở vòng 1), precision tối thiểu tăng từ 7/94 lên 6/39.
+- R_XE_EGO bắt đủ 5/5 hộp xe ego của vòng 1 với 0 cờ nhầm; ở vòng 2 không còn ca nào để bắt.
+- R_LECH_TAM và hai luật E1 vẫn là nguồn cờ không khớp chính: 115 + 80 = 195/245 cờ (80%), 0 khớp. Đề xuất 1 và 2 ở mục 7 chưa làm vì cần ĐX được duyệt trước khi đổi ngưỡng.
+- Recall vòng 1 và vòng 2 không so trực tiếp được: mẫu số khác (129 so với 34 dòng), phân vai K1/K2 đổi chỗ và guideline v1 đã áp 4 ĐX (DX-01…04).

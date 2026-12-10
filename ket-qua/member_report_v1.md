@@ -94,7 +94,7 @@ C kiểm L2 vòng 1 và báo 0 lỗi; K2 sau đó ghi 12 lỗi (E8 7, E1 2, E5 2
 ## Quy trình kiểm ở vòng 2
 - K1 L1: kiểm đủ 6 frame, đo trên point cloud và đối chiếu camera cho các hộp ghi lỗi; có AI hỗ trợ, sửa lưu qua API.
 - Tác giả L3: 76 → 76 cuboid, đổi lớp 1 hộp; hai việc còn treo từ vòng 1 chưa xử lý; 32 cờ QC: 25 PASS, 7 chưa xác minh.
-- K2 L2: C kiểm đủ 6 frame, bàn giao 0 lỗi. Sau kiểm chéo của Khánh, đính chính thành 1 E4 chính, nguồn T, E8 = 0.
+- K2 L2: C kiểm đủ 6 frame, bàn giao 0 lỗi. Sau kiểm chéo của A, đính chính thành 1 E4 chính, nguồn T, E8 = 0.
 - Kế hoạch hai pass (từng hộp, rồi toàn cảnh) là quy trình đề xuất; không có bản ghi riêng cho từng pass.
 
 ## Kết quả vòng 2 (8/8 lượt)
@@ -113,14 +113,14 @@ Chưa đủ cơ sở để nói guideline v1 hay cổng QC làm giảm lỗi.
 | L3 | 6 | 8 |
 | L4 | 3 | 1 |
 
-L1 K2 đã nhận bản đính chính của An. Hộp 8121 giữ rộng 1,92 m theo cam08. Dòng cụm 8 điểm đã đúng định dạng và có giải trình. Hai cụm 128 và 103 điểm tiếp tục chờ phân xử.
+L1 K2 đã nhận bản đính chính của B. Hộp 8121 giữ rộng 1,92 m theo cam08. Dòng cụm 8 điểm đã đúng định dạng và có giải trình. Hai cụm 128 và 103 điểm tiếp tục chờ phân xử.
 
-L4 K1 có ba dòng E8. Khánh xác nhận sáu chênh lệch hình học ngoài 12 hộp An liệt kê do làm tròn khi xuất CVAT. Độ lệch lớn nhất đo từ snapshot là z = 0,01422 m ở 21966. Sáu hộp này không làm tăng số lỗi hoặc số hộp chỉnh sửa. L4 K2 giữ đủ 77 hộp và chỉ sửa chiều rộng 21975 từ 3,18414 m xuống 2,55 m, ghi một dòng E3.
+L4 K1 có ba dòng E8. A xác nhận sáu chênh lệch hình học ngoài 12 hộp B liệt kê do làm tròn khi xuất CVAT. Độ lệch lớn nhất đo từ snapshot là z = 0,01422 m ở 21966. Sáu hộp này không làm tăng số lỗi hoặc số hộp chỉnh sửa. L4 K2 giữ đủ 77 hộp và chỉ sửa chiều rộng 21975 từ 3,18414 m xuống 2,55 m, ghi một dòng E3.
 
 ## Tác giả L3 vòng 2
 76 → 76 cuboid; sửa 1, thêm 0, xóa 0. Còn treo từ vòng 1: chưa vẽ vật ở chỗ 7944, 7881 chưa đổi lớp, 7885 chờ phân xử.
 
-K2 của Quân có 8 dòng nguồn T, gồm 6 dòng đã sửa và 2 dòng chờ phân xử. So với 76 hộp K1, snapshot K2 ở commit `7a2eefa` còn 73 hộp trên đủ sáu frame. Hộp 8162 đổi yaw khoảng 174,39°. Ba hộp 8166, 8167 và 8190 đã bị xóa. Hộp 8201 tăng chiều dài từ 3,6062 m lên 5,0 m và dời tâm 0,62 m, tương ứng hai lỗi E3 và E7. Hộp 8159 và 8161 giữ nguyên.
+K2 của D có 8 dòng nguồn T, gồm 6 dòng đã sửa và 2 dòng chờ phân xử. So với 76 hộp K1, snapshot K2 ở commit `7a2eefa` còn 73 hộp trên đủ sáu frame. Hộp 8162 đổi yaw khoảng 174,39°. Ba hộp 8166, 8167 và 8190 đã bị xóa. Hộp 8201 tăng chiều dài từ 3,6062 m lên 5,0 m và dời tâm 0,62 m, tương ứng hai lỗi E3 và E7. Hộp 8159 và 8161 giữ nguyên.
 
 ## Tổng hợp định lượng vòng 2
 
@@ -130,11 +130,11 @@ K2 của Quân có 8 dòng nguồn T, gồm 6 dòng đã sửa và 2 dòng chờ
 
 Mức nặng 4, chính 30, nhẹ 7. Nguồn T 36, PL 5, K1 0 theo quy ước vòng hiện tại. Nhật ký ghi 31 dòng đã sửa, 10 dòng chưa sửa và 8 dòng trùng cờ script.
 
-Tổng số dòng Audit giảm từ 153 ở vòng 1 xuống 41 ở vòng 2, tức giảm 112 dòng (73,2%). Khánh xác nhận 60 dòng nguồn PL ở vòng 1 thuộc nhóm lỗi pre-label đã được xử lý trong vòng này. Đối chiếu cột `da_sua` cho thấy 59 dòng ghi `co` và một dòng E4 ở hộp 7881 (L3, s02f13) ghi `khong`. Vì vậy số dòng PL có ghi đã sửa ở vòng 1 là 59/60.
+Tổng số dòng Audit giảm từ 153 ở vòng 1 xuống 41 ở vòng 2, tức giảm 112 dòng (73,2%). A xác nhận 60 dòng nguồn PL ở vòng 1 thuộc nhóm lỗi pre-label đã được xử lý trong vòng này. Đối chiếu cột `da_sua` cho thấy 59 dòng ghi `co` và một dòng E4 ở hộp 7881 (L3, s02f13) ghi `khong`. Vì vậy số dòng PL có ghi đã sửa ở vòng 1 là 59/60.
 
 Để giảm ảnh hưởng của nhóm lỗi pre-label khi so sánh, dùng số dòng nguồn T theo Audit của từng vòng. Số dòng này giảm từ 90 xuống 36 (60%). Hai tỷ lệ trên đo mức giảm số dòng nhật ký. Độ chính xác của annotation và kết quả so với Gold cần số đo riêng.
 
-Khi đếm theo ca sau đối chiếu K1–K2 ở L3, 41 dòng tương ứng 38 ca theo cách gộp hiện tại. Gộp hai cặp nhận định E2 lặp lại ở 8159 và 8161, và tính nghi vấn E2 của 8166 cùng ca E6 đã được Quân xác định. Giữ E3 và E7 của 8201 là hai lỗi riêng. Số 38 vẫn gồm các ca chờ phân xử.
+Khi đếm theo ca sau đối chiếu K1–K2 ở L3, 41 dòng tương ứng 38 ca theo cách gộp hiện tại. Gộp hai cặp nhận định E2 lặp lại ở 8159 và 8161, và tính nghi vấn E2 của 8166 cùng ca E6 đã được D xác định. Giữ E3 và E7 của 8201 là hai lỗi riêng. Số 38 vẫn gồm các ca chờ phân xử.
 
 ## Cổng QC vòng 2
 | Lô (trước khi sửa 8288) | Cờ | PASS | Lỗi xác nhận | PENDING_REVIEW |
@@ -144,29 +144,29 @@ Khi đếm theo ca sau đối chiếu K1–K2 ở L3, 41 dòng tương ứng 38 
 | Tổng | 73 | 55 | 1 | 17 |
 
 - Căn cứ của PASS: 8 cờ C kiểm trực quan; 26 cờ theo số đo trên point cloud hoặc đã kiểm ở vòng 1; 21 cờ do AI đối chiếu ảnh camera và LiDAR, C chưa tự xem.
-- Khánh xác nhận Cam06 thấy xe ben xanh phủ bạt, dài 10,39 m, tại hộp 8288 (s05f17). Lỗi Car → Truck đã tồn tại từ `r1_L2_T`. Audit vòng 2 ghi nhận một E4; Loan đã lưu Truck trên Job 54. Bản xuất Task 34 giữ đủ 79 hộp trên sáu frame và chỉ đổi lớp 8288. Audit vòng 1 đã khóa.
+- A xác nhận Cam06 thấy xe ben xanh phủ bạt, dài 10,39 m, tại hộp 8288 (s05f17). Lỗi Car → Truck đã tồn tại từ `r1_L2_T`. Audit vòng 2 ghi nhận một E4; C đã lưu Truck trên Job 54. Bản xuất Task 34 giữ đủ 79 hộp trên sáu frame và chỉ đổi lớp 8288. Audit vòng 1 đã khóa.
 - Trạng thái tại lần rà soát đã ghi: 17 cờ PENDING_REVIEW. Việc sửa 8288 đã được xác minh qua snapshot; chưa rà lại toàn bộ cổng QC.
-- Quyết định QC5 của Quân tại `a355b14` là **REWORK**. Quét frame ghi một E5 nặng ở L2/s01f21. Mẫu 60 hộp ghi một E3 chính tại Q053 ở L4. Kết quả QC5 chưa được nghiệm thu PASS.
+- Quyết định QC5 của D tại `a355b14` là **REWORK**. Quét frame ghi một E5 nặng ở L2/s01f21. Mẫu 60 hộp ghi một E3 chính tại Q053 ở L4. Kết quả QC5 chưa được nghiệm thu PASS.
 
 ## Phần chưa hoàn thành
 - D đã nộp `qc5.csv`, `qc5-frames.csv` và `decision.md`. L2 và L4 còn rework và cần QC lại. Nhóm chuẩn bị `present.pdf`.
-- Gold giữ `PENDING_COACH` đến khi Coach công bố số liệu chính thức. Bộ nhãn tham chiếu gồm `r2_L1_K2.csv`, `r2_L2_K2.csv`, `r2_L3_K2.csv` và `r2_L4_K2.csv` tại commit `c6e5c3c17edfd7c355322c8c5d49fa5791861d7f`. Quyết định QC5 của Quân dẫn commit `77e21e1`; cả bốn snapshot tại hai commit khớp từng byte. Đã đối chiếu chỉ số Audit của A và B; chưa đủ hồ sơ để chấm điểm cải thiện của cả nhóm.
+- Gold giữ `PENDING_COACH` đến khi Coach công bố số liệu chính thức. Bộ nhãn tham chiếu gồm `r2_L1_K2.csv`, `r2_L2_K2.csv`, `r2_L3_K2.csv` và `r2_L4_K2.csv` tại commit `c6e5c3c17edfd7c355322c8c5d49fa5791861d7f`. Quyết định QC5 của D dẫn commit `77e21e1`; cả bốn snapshot tại hai commit khớp từng byte. Đã đối chiếu chỉ số Audit của A và B; chưa đủ hồ sơ để chấm điểm cải thiện của cả nhóm.
 - Đã bổ sung chỉ số hồi cứu của D. C có mục tiêu trong bản nháp trước khi làm vòng 2, còn cần xác nhận chỉ số chính thức và cơ sở so sánh. B chưa gửi mô tả thao tác cá nhân ở vòng 2 và mốc chốt mục tiêu.
 
 ## Vấn đề chưa phân xử
 - 21717 / 8107: vòng 2 đưa hộp về gần đúng giá trị bản T vòng 1, nên E1 và E7 ghi ở vòng 1 (nguồn T) có thể sai; giá trị sai do chính K2 vòng 1 (C) tạo ra. Chờ B kiểm độc lập; audit_log_r1.csv chưa sửa.
-- L3: 8159 và 8161 vẫn chờ phân xử E2 qua cả hai lượt. Với 8166, đóng nghi vấn E2 sau khi Quân xác định E6 và đối chiếu snapshot thấy hộp đã bị xóa. Vị trí 7944 và ca 7885 tiếp tục chờ phân xử. Hộp 8183 đã đổi sang Pedestrian, còn câu hỏi về kích thước khi bao cả xe đạp.
-- Khánh xác nhận vị trí 7944 ghi nguồn T trong Audit vòng 2 theo quy ước của lượt hiện tại. Phát sinh từ K1 vòng 1 (D xóa hộp). Nhật ký gốc vẫn lưu nguồn K1.
-- Khánh duyệt quy ước cột `class` cho E4: dòng đã sửa ghi lớp mới và nêu lớp cũ → lớp mới trong ghi chú; dòng chưa sửa ghi lớp hiện tại. Hai dòng đã sửa ghi 8183 Pedestrian (Cyclist → Pedestrian) và 8288 Truck (Car → Truck).
+- L3: 8159 và 8161 vẫn chờ phân xử E2 qua cả hai lượt. Với 8166, đóng nghi vấn E2 sau khi D xác định E6 và đối chiếu snapshot thấy hộp đã bị xóa. Vị trí 7944 và ca 7885 tiếp tục chờ phân xử. Hộp 8183 đã đổi sang Pedestrian, còn câu hỏi về kích thước khi bao cả xe đạp.
+- A xác nhận vị trí 7944 ghi nguồn T trong Audit vòng 2 theo quy ước của lượt hiện tại. Phát sinh từ K1 vòng 1 (D xóa hộp). Nhật ký gốc vẫn lưu nguồn K1.
+- A duyệt quy ước cột `class` cho E4: dòng đã sửa ghi lớp mới và nêu lớp cũ → lớp mới trong ghi chú; dòng chưa sửa ghi lớp hiện tại. Hai dòng đã sửa ghi 8183 Pedestrian (Cyclist → Pedestrian) và 8288 Truck (Car → Truck).
 - Vòng 1: 17 dòng ghi nguồn khác dữ liệu r0/T; 5 ca E5 cho_phan_xu; E3 hộp 21825.
 
 ## Mỗi người một điểm yếu, một hành động
 | Thành viên | Điểm yếu (có số) | Hành động đo được ở vòng 2 | Chỉ số kiểm tra | Kết quả vòng 2 |
 |---|---|---|---|---|
-| A (Khánh) | Bỏ sót vật và hộp ma khi làm tác giả: L1 vòng 1 có 13 dòng E5 + E6 nguồn T (8 E5, 5 E6, trong đó 4 E5 ghi cho_phan_xu) trên 56 hộp bản tác giả r1_L1_T, tức 2,32 dòng trên 10 hộp. | Chỉ tiêu giảm xuống 1,00 dòng trên 10 hộp. Thao tác: quét đủ 360° mỗi frame; cụm từ 5 điểm trở lên phải đối chiếu camera trước khi thêm hoặc xóa hộp; cụm chưa nhận ra vật thì ghi cho_phan_xu thay vì bỏ qua. | Số dòng E5 + E6 nguồn T, tác giả A trong Audit cùng vòng (gồm cả dòng cho_phan_xu), chia số hộp snapshot bản T cùng vòng, nhân 10. | Vòng 2: 5 / 54 × 10 = 0,93 (1 E5 đã sửa; 3 E5 cho_phan_xu; 1 E6 ở 8102 K1 ghi nguồn T, K2 đã xóa và ghi lại nguồn PL). Mục tiêu chốt sau vòng 2, không đặt trước, nên đây là phép tính hồi cứu để tham khảo: (0,93 − 2,32) / (1,00 − 2,32) ≈ 1,06, chưa phải tỷ lệ được công nhận theo RUBRIC. |
-| B (An) | L2 vòng 1 có 7 lỗi E8 nguồn T trên 77 hộp bản tác giả, tương đương 0,91 lỗi trên 10 hộp. | Chỉ tiêu giảm xuống 0,50 lỗi trên 10 hộp; chờ An bổ sung thao tác cá nhân. | Số lỗi che khuất E8 nguồn T trong Audit L2 trên 10 hộp snapshot bản T của cùng vòng. | Vòng 2: 0/79 × 10 = 0. Tỷ lệ thô 2,22; áp giới hạn rubric được 1,00 (100%). Chờ xác nhận mốc chốt mục tiêu trước vòng 2. |
-| C | Kiểm soát phiên bản và độ khớp nhật ký với snapshot (vai Audit): 1 lần bản K1 L4 bàn giao nhầm trước khi sửa (0/5 sửa đổi có trong file), 1 hộp (21717) có hai dòng E8 mâu thuẫn phải phân xử; đã nhận 8/8 lượt; 2 dòng đổi ID (7915, 7605) đã loại theo A. | Trước mỗi lượt kiểm xác nhận SHA256 của bản đầu vào; ghi 100% snapshot bàn giao vào manifest; đối chiếu nhật ký với snapshot trước và sau ngay khi nhận. | Lượt kiểm có nhật ký đã xác minh: dòng nhật ký khớp snapshot 153/155 → 100%; snapshot có SHA256 trong manifest: 9/10 → 100% (hiện 12/12); 0 dòng trùng; 0 mâu thuẫn phiên bản còn mở khi chốt. | 8/8 lượt có hồ sơ, 41 dòng nhật ký. Khánh đã xác nhận sáu chênh lệch truy vết L4 K1 do làm tròn khi xuất. |
-| D (Quân) | Lỗi khi làm tác giả L4: vòng 1 có 6 dòng nguồn T trên 77 hộp bản r1_L4_T, tức 0,78 dòng trên 10 hộp (E3 2, E4 2, E6 1, E8 1). | Giảm xuống không quá 0,40 dòng trên 10 hộp. Thao tác: mở camera xác nhận lớp; xem Side để kiểm đáy và chiều cao; chạy checks.py trước khi chuyền. | Số dòng nguồn T, tác giả D trong Audit cùng vòng, chia số hộp snapshot bản T cùng vòng, nhân 10. | Vòng 2: 3 / 77 × 10 = 0,39 (E8 2, E3 1). Mục tiêu chốt sau vòng 2, không đặt trước, nên đây là phép tính hồi cứu để tham khảo: (0,39 − 0,78) / (0,40 − 0,78) ≈ 1,03, áp giới hạn là 1,00; chưa phải tỷ lệ được công nhận theo RUBRIC. QC5 phát hiện thêm 1 lỗi E3 (Q053) chưa nằm trong Audit; tính cả thì là 0,52 và đạt khoảng 0,68. |
+| A | Bỏ sót vật và hộp ma khi làm tác giả: L1 vòng 1 có 13 dòng E5 + E6 nguồn T (8 E5, 5 E6, trong đó 4 E5 ghi cho_phan_xu) trên 56 hộp bản tác giả r1_L1_T, tức 2,32 dòng trên 10 hộp. | Chỉ tiêu giảm xuống 1,00 dòng trên 10 hộp. Thao tác: quét đủ 360° mỗi frame; cụm từ 5 điểm trở lên phải đối chiếu camera trước khi thêm hoặc xóa hộp; cụm chưa nhận ra vật thì ghi cho_phan_xu thay vì bỏ qua. | Số dòng E5 + E6 nguồn T, tác giả A trong Audit cùng vòng (gồm cả dòng cho_phan_xu), chia số hộp snapshot bản T cùng vòng, nhân 10. | Vòng 2: 5 / 54 × 10 = 0,93 (1 E5 đã sửa; 3 E5 cho_phan_xu; 1 E6 ở 8102 K1 ghi nguồn T, K2 đã xóa và ghi lại nguồn PL). Mục tiêu chốt sau vòng 2, không đặt trước, nên đây là phép tính hồi cứu để tham khảo: (0,93 − 2,32) / (1,00 − 2,32) ≈ 1,06, chưa phải tỷ lệ được công nhận theo RUBRIC. |
+| B | L2 vòng 1 có 7 lỗi E8 nguồn T trên 77 hộp bản tác giả, tương đương 0,91 lỗi trên 10 hộp. | Chỉ tiêu giảm xuống 0,50 lỗi trên 10 hộp; chờ B bổ sung thao tác cá nhân. | Số lỗi che khuất E8 nguồn T trong Audit L2 trên 10 hộp snapshot bản T của cùng vòng. | Vòng 2: 0/79 × 10 = 0. Tỷ lệ thô 2,22; áp giới hạn rubric được 1,00 (100%). Chờ xác nhận mốc chốt mục tiêu trước vòng 2. |
+| C | Kiểm soát phiên bản và độ khớp nhật ký với snapshot (vai Audit): 1 lần bản K1 L4 bàn giao nhầm trước khi sửa (0/5 sửa đổi có trong file), 1 hộp (21717) có hai dòng E8 mâu thuẫn phải phân xử; đã nhận 8/8 lượt; 2 dòng đổi ID (7915, 7605) đã loại theo A. | Trước mỗi lượt kiểm xác nhận SHA256 của bản đầu vào; ghi 100% snapshot bàn giao vào manifest; đối chiếu nhật ký với snapshot trước và sau ngay khi nhận. | Lượt kiểm có nhật ký đã xác minh: dòng nhật ký khớp snapshot 153/155 → 100%; snapshot có SHA256 trong manifest: 9/10 → 100% (hiện 12/12); 0 dòng trùng; 0 mâu thuẫn phiên bản còn mở khi chốt. | 8/8 lượt có hồ sơ, 41 dòng nhật ký. A đã xác nhận sáu chênh lệch truy vết L4 K1 do làm tròn khi xuất. |
+| D | Lỗi khi làm tác giả L4: vòng 1 có 6 dòng nguồn T trên 77 hộp bản r1_L4_T, tức 0,78 dòng trên 10 hộp (E3 2, E4 2, E6 1, E8 1). | Giảm xuống không quá 0,40 dòng trên 10 hộp. Thao tác: mở camera xác nhận lớp; xem Side để kiểm đáy và chiều cao; chạy checks.py trước khi chuyền. | Số dòng nguồn T, tác giả D trong Audit cùng vòng, chia số hộp snapshot bản T cùng vòng, nhân 10. | Vòng 2: 3 / 77 × 10 = 0,39 (E8 2, E3 1). Mục tiêu chốt sau vòng 2, không đặt trước, nên đây là phép tính hồi cứu để tham khảo: (0,39 − 0,78) / (0,40 − 0,78) ≈ 1,03, áp giới hạn là 1,00; chưa phải tỷ lệ được công nhận theo RUBRIC. QC5 phát hiện thêm 1 lỗi E3 (Q053) chưa nằm trong Audit; tính cả thì là 0,52 và đạt khoảng 0,68. |
 
 Số dòng E3 nguồn T trong phần L1 (tác giả A) tăng 1 → 6 giữa hai vòng; chưa quy toàn bộ cho A vì ít nhất 8121 là bản tác giả vòng 2 đảo lại sửa đổi của K1 vòng 1. Cần theo dõi tiếp.
 

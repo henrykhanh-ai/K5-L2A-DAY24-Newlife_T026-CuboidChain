@@ -1,0 +1,260 @@
+{
+  "snapshot_da_chay": [
+    "r2_L1_T.csv",
+    "r2_L1_K1.csv",
+    "r2_L2_T.csv",
+    "r2_L2_K1.csv",
+    "r2_L3_T.csv",
+    "r2_L3_K1.csv",
+    "r2_L4_T.csv",
+    "r2_L4_K1.csv"
+  ],
+  "dong_audit_thieu_snapshot": {},
+  "noi_id_theo_vi_tri": [
+    [
+      "r2_L1_T.csv",
+      "s01f29",
+      "8090",
+      "6399",
+      0.15,
+      "E7"
+    ],
+    [
+      "r2_L1_T.csv",
+      "s01f29",
+      "8090",
+      "6399",
+      0.15,
+      "E3"
+    ],
+    [
+      "r2_L1_T.csv",
+      "s01f29",
+      "8087",
+      "6396",
+      0.0,
+      "E8"
+    ],
+    [
+      "r2_L1_T.csv",
+      "s01f29",
+      "8083",
+      "6392",
+      0.0,
+      "E8"
+    ],
+    [
+      "r2_L1_T.csv",
+      "s02f05",
+      "8095",
+      "6404",
+      0.0,
+      "E3"
+    ],
+    [
+      "r2_L1_T.csv",
+      "s02f05",
+      "8102",
+      "6411",
+      0.0,
+      "E6"
+    ],
+    [
+      "r2_L1_T.csv",
+      "s02f43",
+      "8107",
+      "6416",
+      0.94,
+      "E1"
+    ],
+    [
+      "r2_L1_T.csv",
+      "s02f43",
+      "8107",
+      "6416",
+      0.94,
+      "E7"
+    ],
+    [
+      "r2_L1_T.csv",
+      "s04f41",
+      "8121",
+      "6430",
+      0.0,
+      "E3"
+    ],
+    [
+      "r2_L1_T.csv",
+      "s05f38",
+      "8132",
+      "6441",
+      0.0,
+      "E2"
+    ],
+    [
+      "r2_L1_T.csv",
+      "s05f38",
+      "8131",
+      "6440",
+      0.0,
+      "E2"
+    ],
+    [
+      "r2_L1_T.csv",
+      "s05f38",
+      "8131",
+      "6440",
+      0.0,
+      "E3"
+    ],
+    [
+      "r2_L1_T.csv",
+      "s05f38",
+      "8133",
+      "6442",
+      0.1,
+      "E3"
+    ],
+    [
+      "r2_L1_K1.csv",
+      "s05f38",
+      "22035",
+      "8131",
+      0.0,
+      "E8"
+    ],
+    [
+      "r2_L1_K1.csv",
+      "s05f38",
+      "22036",
+      "8132",
+      0.0,
+      "E8"
+    ],
+    [
+      "r2_L2_K1.csv",
+      "s05f17",
+      "8288",
+      "21904",
+      0.0,
+      "E4"
+    ],
+    [
+      "r2_L4_T.csv",
+      "s01f15",
+      "21915",
+      "7685",
+      0.0,
+      "E8"
+    ],
+    [
+      "r2_L4_T.csv",
+      "s05f59",
+      "21979",
+      "7748",
+      0.0,
+      "E8"
+    ],
+    [
+      "r2_L4_T.csv",
+      "s05f59",
+      "21980",
+      "7749",
+      0.0,
+      "E8"
+    ]
+  ],
+  "audit_so_duoc": 34,
+  "audit_ngoai_mau": {
+    "E5": 5,
+    "E3": 1,
+    "E7": 1
+  },
+  "co": 245,
+  "khop": 7,
+  "recall": 0.206,
+  "precision_toi_thieu": 0.029,
+  "theo_ma_loi": {
+    "E1": {
+      "audit": 2,
+      "co": 76,
+      "khop": 0,
+      "recall": 0.0,
+      "precision_toi_thieu": 0.0
+    },
+    "E2": {
+      "audit": 8,
+      "co": 39,
+      "khop": 6,
+      "recall": 0.75,
+      "precision_toi_thieu": 0.154
+    },
+    "E3": {
+      "audit": 7,
+      "co": 11,
+      "khop": 1,
+      "recall": 0.143,
+      "precision_toi_thieu": 0.091
+    },
+    "E4": {
+      "audit": 2,
+      "co": 4,
+      "khop": 0,
+      "recall": 0.0,
+      "precision_toi_thieu": 0.0
+    },
+    "E6": {
+      "audit": 5,
+      "co": 0,
+      "khop": 0,
+      "recall": 0.0,
+      "precision_toi_thieu": null
+    },
+    "E7": {
+      "audit": 3,
+      "co": 115,
+      "khop": 0,
+      "recall": 0.0,
+      "precision_toi_thieu": 0.0
+    },
+    "E8": {
+      "audit": 7,
+      "co": 0,
+      "khop": 0,
+      "recall": 0.0,
+      "precision_toi_thieu": null
+    }
+  },
+  "theo_luat": {
+    "R_DAY": {
+      "co": 39,
+      "khop": 6,
+      "precision_toi_thieu": 0.154
+    },
+    "R_HUONG_TRUC_DIEM": {
+      "co": 28,
+      "khop": 0,
+      "precision_toi_thieu": 0.0
+    },
+    "R_LECH_TAM": {
+      "co": 115,
+      "khop": 0,
+      "precision_toi_thieu": 0.0
+    },
+    "R_LOP_THEO_KICH_THUOC": {
+      "co": 4,
+      "khop": 0,
+      "precision_toi_thieu": 0.0
+    },
+    "R_NGUOC_DAU_NHOM": {
+      "co": 52,
+      "khop": 0,
+      "precision_toi_thieu": 0.0
+    },
+    "R_SIZE": {
+      "co": 11,
+      "khop": 1,
+      "precision_toi_thieu": 0.091
+    }
+  }
+}

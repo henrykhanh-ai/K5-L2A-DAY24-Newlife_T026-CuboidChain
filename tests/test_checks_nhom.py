@@ -146,6 +146,23 @@ class LopTheoKichThuoc(unittest.TestCase):
         self.assertEqual(checks.rule_lop_theo_kich_thuoc(b, checks.Context(np.zeros((1, 4)), [b])), [])
 
 
+class XeEgo(unittest.TestCase):
+    # ĐX-02: hộp xe có tâm trong 2 m quanh gốc là chính xe thu dữ liệu. Cụm điểm đặc (như vòng 1) vẫn phải cờ.
+    def test_sai_hop_car_dat_len_xe_ego(self):
+        b = box("1", x=0.1, y=0.9)                    # giống 6315 (L1, s02f05): 528 điểm, cách gốc 0,9 m
+        ctx = ctx_of([b], (0.1, 0.9, 4.4, 1.8, 1.5))
+        self.assertEqual(checks.rule_xe_ego(b, ctx), ["E6"])
+
+    def test_dung_xe_lan_ben_cach_3_m(self):
+        b = box("1", x=3.0, y=0.0)                    # xe làn bên cạnh, tâm cách gốc 3 m
+        ctx = ctx_of([b], (3.0, 0.0, 4.4, 1.8, 1.5))
+        self.assertEqual(checks.rule_xe_ego(b, ctx), [])
+
+    def test_dung_nguoi_sat_xe_ego(self):
+        b = box("1", cls="Pedestrian", x=1.5, y=0.0, l=0.6, w=0.6, h=1.7)   # người đứng sát xe: không cờ
+        self.assertEqual(checks.rule_xe_ego(b, checks.Context(np.zeros((1, 4)), [b])), [])
+
+
 class LuatMauGiuNguyen(unittest.TestCase):
     def test_du_8_luat(self):
         names = [n for n in vars(checks) if n.startswith("rule_")]

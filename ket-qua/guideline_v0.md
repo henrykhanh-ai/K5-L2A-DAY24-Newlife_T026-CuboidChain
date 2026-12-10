@@ -1,6 +1,6 @@
 # Guideline v0 · Nhóm Newlife_T026 · Day 24
 
-Người giữ: An (vai B) · Chốt ở S02 · Sau S02 chỉ đổi qua `cr_form.csv` (ĐX-xx đã `da_duyet`).
+Người giữ: vai B · Chốt ở S02 · Sau S02 chỉ đổi qua `cr_form.csv` (ĐX-xx đã `da_duyet`).
 
 **Phạm vi.** 5 lớp: Car, Truck, Bus, Cyclist (xe 2 bánh **có người lái**, một hộp xe + người), Pedestrian (kể cả người dắt xe). Tâm hộp trong **50 m**; mỗi cuboid là **Shape** của một frame. Trục x trái, y sau, z lên; mét; yaw rad từ +x ngược chiều kim đồng hồ. Kiểm mỗi hộp bằng Top, Side, Front và camera.
 
@@ -8,7 +8,7 @@ Người giữ: An (vai B) · Chốt ở S02 · Sau S02 chỉ đổi qua `cr_for
 
 | Rule ID | Chủ đề | Quy tắc đo được | Mã lỗi | Luật script |
 | --- | --- | --- | --- | --- |
-| [R-T026-01] | Che khuất | `occluded = 1` khi ≥ 20% thân bị che; < 15% thì `0`; 15–20%: tạm `1`, ghi `ATTRIBUTE_CHECK`, hỏi An. Vật bị che vẫn vẽ trọn kích thước thật. | E8; E3 nếu co hộp | R_SIZE |
+| [R-T026-01] | Che khuất | `occluded = 1` khi ≥ 20% thân bị che; < 15% thì `0`; 15–20%: tạm `1`, ghi `ATTRIBUTE_CHECK`, hỏi B. Vật bị che vẫn vẽ trọn kích thước thật. | E8; E3 nếu co hộp | R_SIZE |
 | [R-T026-02] | Thưa điểm | Gán khi thấy **≥ 15% thể tích cuboid** hoặc có **≥ 5 điểm LiDAR** kèm camera nhận ra lớp. Dưới mức đó và camera không rõ: không gán, ghi `LOW_VISIBILITY`, pre-label thì xóa. Hai hộp cùng một vật (BEV-IoU > 0,3): giữ hộp khớp hơn, xóa hộp kia. | E5, E6 | R_PTS, R_TRUNG_HOP |
 | [R-T026-03] | Hướng đầu xe | Mũi tên chỉ **đầu** vật: xe chạy theo chiều di chuyển; xe đỗ theo đầu xe trên camera (đèn pha vs đèn hậu); Pedestrian theo hướng bước/mặt. Lệch ≤ 30° là đạt. Cờ ngược đầu của script phải xem camera trước khi sửa. | E1 | R_HUONG_TRUC_DIEM, R_NGUOC_DAU_NHOM |
 | [R-T026-04] | Đáy chạm đường | Ở Side/Front, đáy hộp cách mặt đường ≤ 0,3 m. Sửa bằng cách kéo **cả hộp**, không kéo riêng cạnh đáy. | E2 | R_DAY |
@@ -32,6 +32,6 @@ Khoảng kích thước trong `checks.py` (`SIZES`, trước khi nới ±15%; d�
 
 ## Nhật ký
 
-Mỗi lỗi một dòng; `ghi_chu` có **Rule ID + số đo + view**, ví dụ `[R-T026-04] đáy cao hơn đường 0,45 m ở Side`. Hộp nhiều lỗi: mỗi mã một dòng. Ca thiếu bằng chứng: ghi `cho_phan_xu`, báo An để gom làm ĐX ở S07.
+Mỗi lỗi một dòng; `ghi_chu` có **Rule ID + số đo + view**, ví dụ `[R-T026-04] đáy cao hơn đường 0,45 m ở Side`. Hộp nhiều lỗi: mỗi mã một dòng. Ca thiếu bằng chứng: ghi `cho_phan_xu`, báo B để gom làm ĐX ở S07.
 
 **Hỏi Coach:** mốc 15–20% của Day 13 là thể tích nhìn thấy (thưa điểm) hay mức che (`occluded`)? Nhóm đang hiểu `occluded = 1` khi ≥ 20% thân bị che.

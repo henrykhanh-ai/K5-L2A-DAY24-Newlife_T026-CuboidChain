@@ -1,7 +1,7 @@
 """Flag cuboids for review using a local VF point cloud and a snapshot CSV.
 
 checks.py của nhóm: giữ nguyên 3 luật mẫu của scripts/checks_starter.py (rule_day E2, rule_size E3,
-rule_pts E6) và giao diện (Context, load_snapshot, load_points, write_flags, main); thêm 5 luật nhóm.
+rule_pts E6) và giao diện (Context, load_snapshot, load_points, write_flags, main); thêm 6 luật nhóm (R_XE_EGO thêm ở vòng 2 theo ĐX-02).
 """
 
 import argparse
@@ -78,7 +78,7 @@ def rule_pts(box, ctx):
 
 
 # ---------------------------------------------------------------------------
-# Luật nhóm (5 luật mới). Ngưỡng đặt ở hằng số dưới đây; đổi ngưỡng chỉ theo
+# Luật nhóm (6 luật mới). Ngưỡng đặt ở hằng số dưới đây; đổi ngưỡng chỉ theo
 # đề xuất đổi quy tắc (ĐX-xx) đã được Coach duyệt và ghi mã ĐX vào changelog.
 # ---------------------------------------------------------------------------
 XE = ("Car", "Truck", "Bus")      # lớp xe dùng cho luật hướng, ngược đầu, lớp theo kích thước
@@ -95,6 +95,7 @@ TAM_DIEM_MIN = 20                 # E7: cần >= 20 điểm vật
 TAM_BO_DAT = 0.2                  # E7: bỏ điểm <= mặt đất + 0,2 m
 TAM_PHU_MIN = 0.6                 # E7: chỉ đo theo trục mà cụm điểm phủ >= 60% cạnh hộp (LiDAR chỉ thấy mặt gần)
 TAM_LECH = 0.3                    # E7 lệch tâm khi kiểm mắt: > 0,3 m (mục 8.1)
+EGO_BAN_KINH = 2.0                # E6 xe thu dữ liệu: tâm hộp xe trong 2 m quanh gốc tọa độ (ĐX-02, guideline v1 [R-T026-02])
 
 
 # Hình học BEV: chép từ scripts/prelabel.py (corners, area, clip, cross, bev_iou) để checks.py
@@ -219,6 +220,15 @@ def rule_lop_theo_kich_thuoc(box, ctx):
         return []
     lop_khac = [cls for cls in XE if cls != box["cls"] and khop(cls)]
     return ["E4"] if len(lop_khac) == 1 else []
+
+
+def rule_xe_ego(box, ctx):
+    # E6 hộp gán lên chính xe thu dữ liệu (luật mới vòng 2, ĐX-02): LiDAR đặt trên xe ego nên điểm thân xe
+    # ego nằm quanh gốc tọa độ; xe thật không thể có tâm trong 2 m quanh gốc. R_PTS không bắt được ca này vì
+    # hộp có hàng trăm điểm (vòng 1: 4 hộp PL ở L1 có 326–623 điểm). Cờ để người kiểm xác nhận trên Top rồi xóa.
+    if box["cls"] not in XE:
+        return []
+    return ["E6"] if math.hypot(box["x"], box["y"]) <= EGO_BAN_KINH else []
 
 
 

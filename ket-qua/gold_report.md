@@ -13,7 +13,7 @@ Bốn snapshot K2 vòng 2 trong `ket-qua/snapshots/` tại commit `77e21e12e4191
 | `r2_L3_K2.csv` | 73 | `cf112f5f689b19caa126e7bb22f20380cf6c1ba57ffbae7032e3d44a9bc96e2c` |
 | `r2_L4_K2.csv` | 77 | `c906960d80d1f0827add6857e18db4cd9991963d818b3f4ffb5ad00138e272ac` |
 
-Quân dùng bộ nhãn này cho QC5. Quyết định QC5 là **REWORK**. Các bảng kết quả Gold bên dưới chờ số liệu Coach công bố.
+D dùng bộ nhãn này cho QC5. Quyết định QC5 là **REWORK**. Các bảng kết quả Gold bên dưới chờ số liệu Coach công bố.
 
 ## F1 theo lớp
 | Lớp | Số hộp Gold | Precision | Recall | F1 |
