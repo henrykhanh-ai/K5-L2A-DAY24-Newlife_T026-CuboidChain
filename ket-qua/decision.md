@@ -5,5 +5,5 @@
 - Quét frame: 4 (s01f21, s02f43, s02f50, s03f30) · frame có E5: 1
 - Căn cứ: bước 1, có E5 nặng ở lượt quét (s01f21, thiếu 1 người cách ≤ 30 m, R-T026-02)
 - Việc cần làm: người phụ trách L2 thêm hộp Pedestrian ở s01f21, xuất bản mới, QC lại; người phụ trách L4 xem hộp Q053 (chiều cao)
-- Ca chờ phân xử: chưa ghi
-- Ký: D (Quân) · A, B, C: chưa ký
+- Ca chờ phân xử: 0
+- Ký: D · A, B, C: chưa ký
