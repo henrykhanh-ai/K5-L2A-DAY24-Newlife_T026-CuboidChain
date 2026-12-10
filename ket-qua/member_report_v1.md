@@ -130,6 +130,10 @@ K2 của Quân có 8 dòng nguồn T, gồm 6 dòng đã sửa và 2 dòng chờ
 
 Mức nặng 4, chính 30, nhẹ 7. Nguồn T 36, PL 5, K1 0 theo quy ước vòng hiện tại. Nhật ký ghi 31 dòng đã sửa, 10 dòng chưa sửa và 8 dòng trùng cờ script.
 
+Tổng số dòng Audit giảm từ 153 ở vòng 1 xuống 41 ở vòng 2, tức giảm 112 dòng (73,2%). Khánh xác nhận 60 dòng nguồn PL ở vòng 1 thuộc nhóm lỗi pre-label đã được xử lý trong vòng này. Đối chiếu cột `da_sua` cho thấy 59 dòng ghi `co` và một dòng E4 ở hộp 7881 (L3, s02f13) ghi `khong`. Vì vậy số dòng PL có ghi đã sửa ở vòng 1 là 59/60.
+
+Để giảm ảnh hưởng của nhóm lỗi pre-label khi so sánh, dùng số dòng nguồn T theo Audit của từng vòng. Số dòng này giảm từ 90 xuống 36 (60%). Hai tỷ lệ trên đo mức giảm số dòng nhật ký. Độ chính xác của annotation và kết quả so với Gold cần số đo riêng.
+
 Khi đếm theo ca sau đối chiếu K1–K2 ở L3, 41 dòng tương ứng 38 ca theo cách gộp hiện tại. Gộp hai cặp nhận định E2 lặp lại ở 8159 và 8161, và tính nghi vấn E2 của 8166 cùng ca E6 đã được Quân xác định. Giữ E3 và E7 của 8201 là hai lỗi riêng. Số 38 vẫn gồm các ca chờ phân xử.
 
 ## Cổng QC vòng 2
@@ -145,7 +149,7 @@ Khi đếm theo ca sau đối chiếu K1–K2 ở L3, 41 dòng tương ứng 38 
 
 ## Phần chưa hoàn thành
 - D phụ trách `qc5.csv`, `qc5-frames.csv` và `decision.md` hoặc `qc5.pdf`. Nhóm chuẩn bị `present.pdf`.
-- Gold đang chờ Coach. Đã đối chiếu chỉ số Audit của A và B; chưa đủ hồ sơ để chấm điểm cải thiện của cả nhóm.
+- Gold giữ `PENDING_COACH` đến khi Coach công bố số liệu chính thức. Bộ nhãn tham chiếu gồm `r2_L1_K2.csv`, `r2_L2_K2.csv`, `r2_L3_K2.csv` và `r2_L4_K2.csv` tại commit `c6e5c3c17edfd7c355322c8c5d49fa5791861d7f`, cùng bộ nhãn Quân dùng cho QC5. Đã đối chiếu chỉ số Audit của A và B; chưa đủ hồ sơ để chấm điểm cải thiện của cả nhóm.
 - D chưa có chỉ số cá nhân, mục tiêu và số đo hai vòng trong hồ sơ đã xem. C có mục tiêu trong bản nháp trước khi làm vòng 2, còn cần xác nhận chỉ số chính thức và cơ sở so sánh. B chưa gửi mô tả thao tác cá nhân ở vòng 2 và mốc chốt mục tiêu.
 
 ## Vấn đề chưa phân xử
