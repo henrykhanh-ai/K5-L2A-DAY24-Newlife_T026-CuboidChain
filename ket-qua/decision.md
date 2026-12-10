@@ -7,4 +7,5 @@
 - Việc cần làm: người phụ trách L2 thêm hộp Pedestrian ở s01f21, xuất bản mới, QC lại; người phụ trách L4 xem hộp Q053 (chiều cao)
 - Ca chờ phân xử: 0
 - Xác nhận của C: Đã nhận kết quả REWORK. Chưa bổ sung hộp Pedestrian tại L2/s01f21 (F001), đang chờ Quân xác nhận vị trí cụm LiDAR.
-- Ký: D, B, C · A: chưa ký
+- Xác nhận của A: Đồng ý REWORK. Nhận xử lý Q053 (L4/s04f19, hộp 21947): điểm LiDAR cao hơn đỉnh hộp 0,78 m, xem camera rồi sửa chiều cao/lớp, xuất bản mới để QC lại.
+- Ký: D, B, C, A
